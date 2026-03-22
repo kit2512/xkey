@@ -153,6 +153,25 @@ struct StatusBarPopoverView: View {
     // MARK: - Tools Section
     private var toolsSection: some View {
         VStack(spacing: 1) {
+            HStack {
+                Image(systemName: "app.badge.fill")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundColor(.secondary)
+                    .frame(width: 18)
+                Text("Loại trừ ứng dụng")
+                    .font(.system(size: 13, weight: .medium))
+                Spacer()
+                Toggle("", isOn: Binding(
+                    get: { viewModel.excludedAppsEnabled },
+                    set: { _ in viewModel.toggleExcludedApps() }
+                ))
+                .toggleStyle(.switch)
+                .labelsHidden()
+                .controlSize(.small)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 4)
+
             ActionRow(title: "Quản lý Macro...", icon: "text.badge.plus") {
                 onDismiss?()
                 viewModel.openMacroManagement()

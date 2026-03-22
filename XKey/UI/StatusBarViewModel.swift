@@ -17,7 +17,8 @@ class StatusBarViewModel: ObservableObject {
     @Published var hotkeyKeyEquivalent: KeyEquivalent = "v"
     @Published var hotkeyModifiers: EventModifiers = [.command, .shift]
     @Published var debugModeEnabled = false
-    
+    @Published var excludedAppsEnabled = true
+
     private weak var keyboardHandler: KeyboardEventHandler?
     private weak var eventTapManager: EventTapManager?
     
@@ -125,6 +126,14 @@ class StatusBarViewModel: ObservableObject {
         log("CodeTable set to \(table.displayName)")
     }
     
+    func toggleExcludedApps() {
+        excludedAppsEnabled.toggle()
+        keyboardHandler?.excludedAppsEnabled = excludedAppsEnabled
+        var prefs = SharedSettings.shared.loadPreferences()
+        prefs.excludedAppsEnabled = excludedAppsEnabled
+        SharedSettings.shared.savePreferences(prefs)
+    }
+
     func openPreferences() {
         onOpenPreferences?()
     }

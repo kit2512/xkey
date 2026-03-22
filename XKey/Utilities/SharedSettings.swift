@@ -75,6 +75,7 @@ enum SharedSettingsKey: String {
     case autoCheckForUpdates = "XKey.autoCheckForUpdates"
 
     // Excluded apps
+    case excludedAppsEnabled = "XKey.excludedAppsEnabled"
     case excludedApps = "XKey.excludedApps"
 
     // Input Source Management
@@ -135,7 +136,8 @@ class SharedSettings {
         SharedSettingsKey.imkitUseMarkedText.rawValue: true,
         SharedSettingsKey.translationCopyToClipboard.rawValue: true,
         SharedSettingsKey.translateToSourceShowPopup.rawValue: true,
-        SharedSettingsKey.translateToSourceAutoHideSeconds.rawValue: 4
+        SharedSettingsKey.translateToSourceAutoHideSeconds.rawValue: 4,
+        SharedSettingsKey.excludedAppsEnabled.rawValue: true
     ]
     
     /// Cache of plist URL (computed once)
@@ -1045,6 +1047,7 @@ class SharedSettings {
         prefs.autoCheckForUpdates = autoCheckForUpdates
 
         // Excluded apps
+        prefs.excludedAppsEnabled = readBool(forKey: SharedSettingsKey.excludedAppsEnabled.rawValue)
         if let data = getExcludedApps(),
            let apps = try? JSONDecoder().decode([ExcludedApp].self, from: data) {
             prefs.excludedApps = apps
@@ -1180,6 +1183,7 @@ class SharedSettings {
         autoCheckForUpdates = prefs.autoCheckForUpdates
 
         // Excluded apps
+        writeBool(prefs.excludedAppsEnabled, forKey: SharedSettingsKey.excludedAppsEnabled.rawValue)
         if let data = try? JSONEncoder().encode(prefs.excludedApps) {
             setExcludedApps(data)
         }

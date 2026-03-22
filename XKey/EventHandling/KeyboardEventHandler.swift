@@ -100,6 +100,7 @@ class KeyboardEventHandler: EventTapManager.EventTapDelegate {
     }
     
     // Excluded apps
+    @Published var excludedAppsEnabled: Bool = true
     @Published var excludedApps: [ExcludedApp] = []
 
     // Undo typing with Esc key
@@ -728,6 +729,7 @@ class KeyboardEventHandler: EventTapManager.EventTapDelegate {
         autoCapsMacro: Bool,
         addSpaceAfterMacro: Bool,
         smartSwitchEnabled: Bool,
+        excludedAppsEnabled: Bool,
         excludedApps: [ExcludedApp],
         undoTypingEnabled: Bool
     ) {
@@ -751,6 +753,7 @@ class KeyboardEventHandler: EventTapManager.EventTapDelegate {
         self.autoCapsMacro = autoCapsMacro
         self.addSpaceAfterMacro = addSpaceAfterMacro
         self.smartSwitchEnabled = smartSwitchEnabled
+        self.excludedAppsEnabled = excludedAppsEnabled
         self.excludedApps = excludedApps
         self.undoTypingEnabled = undoTypingEnabled
         
@@ -845,8 +848,8 @@ class KeyboardEventHandler: EventTapManager.EventTapDelegate {
             return true
         }
         
-        // Check user-defined excluded apps
-        guard !excludedApps.isEmpty else { return false }
+        // Check user-defined excluded apps (only if feature is enabled)
+        guard excludedAppsEnabled, !excludedApps.isEmpty else { return false }
         return excludedApps.contains { $0.bundleIdentifier == bundleId }
     }
     

@@ -20,6 +20,8 @@ struct ExcludedAppsSettingsSection: View {
             VStack(alignment: .leading, spacing: 20) {
                 SettingsGroup(title: "Loại trừ ứng dụng") {
                     VStack(alignment: .leading, spacing: 12) {
+                        Toggle("Bật tính năng loại trừ ứng dụng", isOn: $viewModel.preferences.excludedAppsEnabled)
+
                         Text("Các ứng dụng trong danh sách này sẽ không hỗ trợ gõ tiếng Việt.")
                             .font(.caption)
                             .foregroundColor(.secondary)

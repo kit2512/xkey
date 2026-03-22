@@ -74,6 +74,7 @@ struct Preferences: Codable {
     var autoCheckForUpdates: Bool = true
     
     // Excluded apps - apps where Vietnamese input is disabled
+    var excludedAppsEnabled: Bool = true         // Master toggle for the excluded apps feature
     var excludedApps: [ExcludedApp] = []
     
     // Translation settings

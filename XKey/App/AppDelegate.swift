@@ -555,6 +555,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             autoCapsMacro: preferences.autoCapsMacro,
             addSpaceAfterMacro: preferences.addSpaceAfterMacro,
             smartSwitchEnabled: preferences.smartSwitchEnabled,
+            excludedAppsEnabled: preferences.excludedAppsEnabled,
             excludedApps: preferences.excludedApps,
             undoTypingEnabled: preferences.undoTypingEnabled
         )
@@ -567,6 +568,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Update status bar manager
         statusBarManager?.viewModel.currentInputMethod = preferences.inputMethod
         statusBarManager?.viewModel.currentCodeTable = preferences.codeTable
+        statusBarManager?.viewModel.excludedAppsEnabled = preferences.excludedAppsEnabled
         
         // Update hotkey display in menu
         statusBarManager?.updateHotkeyDisplay(preferences.toggleHotkey)
